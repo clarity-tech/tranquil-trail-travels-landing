@@ -30,6 +30,20 @@
 - `/fixed-departures/` - Hub listing all upcoming departures. Target of the header's "Departures"
   nav item (hidden below `sm` — the logo plus two nav links does not fit at 320px). Has a real empty
   state, so it degrades gracefully rather than 404ing once every departure lapses.
+- `/cancellation-policy/` - The refund schedule: five tiers by days before the trip start date, plus
+  the partner-terms and peak-period notes. **The terms live in `src/data/cancellation.ts`**, which
+  both the page and its `.md` twin render from, so the two cannot disagree about a percentage.
+  - The wording is the owner's, from the policy PDF. Do not paraphrase it into the storytelling
+    voice, and change a figure only when the policy itself changes.
+  - The PDF has **no effective date**, so the page shows none. Do not add a "last updated" line
+    unless the owner supplies one.
+  - One deliberate adaptation: the PDF's support block says to reach out "via our official
+    website", which is circular on the website itself, so the page offers WhatsApp, email and
+    Instagram instead (from `siteConfig`).
+  - Linked from the footer (every page) and under the CTA of a departure that can still be booked.
+    That note is hidden once a departure is sold out or concluded, in the template and in
+    `fixedDepartureMarkdown` alike.
+  - A leaf page, so it is deliberately **not** in `INDEX_ROUTES`: its twin is `/cancellation-policy.md`.
 - `/llms.txt` - AI/agent discoverability endpoint (`src/pages/llms.txt.ts`), in the llmstxt.org
   link-map format. Generated from the content collections, so new destinations, places and
   departures appear on their own; upcoming departures are filtered on `endDate` exactly as the
@@ -48,8 +62,8 @@
   highlights, experiences, itineraries, practical info, prices, day-by-day plans and FAQs all live
   in frontmatter and are assembled by the `.astro` templates. Serving `entry.body` alone would look
   plausible and silently drop every practical fact on the page. So when you add a section to a
-  template, add it to the matching builder too, and re-check that the eleven `.md` files still
-  match the eleven HTML pages one-to-one.
+  template, add it to the matching builder too, and re-check that the twelve `.md` files still
+  match the twelve HTML pages one-to-one.
 - Content uses Astro Content Collections (`src/content/destinations/*.md`)
 - Images: Unsplash hotlinked with responsive `srcset` via `unsplashSrcset()` helper in `[id].astro`
 
@@ -111,9 +125,10 @@ Full plan is in `GROWTH-PLAN.md`. Implementation order:
 - Sitemap `lastmod` is derived per page from git history by `src/utils/git-lastmod.mjs`, wired in
   as the `serialize` hook in `astro.config.mjs`. Precedence: frontmatter `updatedDate` (an optional
   escape hatch on every collection, unset everywhere today) → the last commit that touched the
-  page's **content** source → omit. Content source means the `.md` entry for collection pages and
-  the `.astro` file for the homepage and hubs; chrome is deliberately excluded, so a nav tweak in
-  `Layout.astro` does not re-date all eleven URLs.
+  page's **content** source → omit. Content source means the `.md` entry for collection pages, the
+  `.astro` file for the homepage and hubs, and `src/data/cancellation.ts` for the cancellation
+  policy (a `sourceFor()` case in the helper — a new route with no case silently gets no `lastmod`);
+  chrome is deliberately excluded, so a nav tweak in `Layout.astro` does not re-date all twelve URLs.
   Two things keep the dates honest, and both matter:
   - **`fetch-depth: 0` in `.github/workflows/deploy.yml`.** On a shallow clone `git log` returns the
     single commit's date for *every* file, with no error — which is exactly the "everything changed

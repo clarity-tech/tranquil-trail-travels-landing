@@ -134,6 +134,15 @@ export const GET: APIRoute = async () => {
   }
 
   sections.push(
+    `## Policies\n\n` +
+      link(
+        "Cancellation policy",
+        "/cancellation-policy/",
+        "Refund schedule by time before the trip start date: full refund more than 35 days out, tapering to none within 19 days, plus partner terms and peak-period notes."
+      )
+  );
+
+  sections.push(
     `## Contact\n\n` +
       `Enquiries are handled person-to-person — there is no booking engine on this site.\n\n` +
       `- WhatsApp (fastest): ${siteConfig.contact.whatsapp} — ${

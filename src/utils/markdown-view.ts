@@ -135,6 +135,10 @@ export function fixedDepartureMarkdown(entry: CollectionEntry<"fixedDepartures">
     .filter(Boolean)
     .join("\n");
 
+  // Mirrors the template: the link under the CTA shows only while the
+  // departure can still be booked.
+  const bookable = !concluded && f.status !== "sold-out";
+
   const itinerary = f.days
     .map((day) => {
       const meals = day.meals.length ? `\n\nMeals: ${day.meals.join(", ")}.` : "";
@@ -159,6 +163,12 @@ export function fixedDepartureMarkdown(entry: CollectionEntry<"fixedDepartures">
       section("What is not included", list(f.exclusions)),
       section("Group policy", f.groupPolicy.note),
       section("Frequently asked questions", faqs(f.faqs)),
+      bookable
+        ? section(
+            "Cancellation",
+            `Refunds depend on how far ahead of the start date you cancel. See the [cancellation policy](${abs("/cancellation-policy/")}).`
+          )
+        : null,
       footer(`/fixed-departures/${entry.id}/`)
     ) + "\n"
   );
@@ -172,8 +182,9 @@ export const markdownResponse = (body: string) =>
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 
-/** The three pages with no markdown source of their own — composed from the
- *  same collections the .astro hubs render from. */
+/** Pages with no markdown source of their own: the three index pages, composed
+ *  from the collections their .astro hubs render from, and the cancellation
+ *  policy, composed from `src/data/cancellation.ts`. */
 export function indexMarkdown(opts: {
   heading: string;
   summary: string;

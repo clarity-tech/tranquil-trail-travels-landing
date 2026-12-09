@@ -61,6 +61,10 @@ function sourceFor(pathname) {
     return "src/pages/destinations/index.astro";
   if (segments.length === 1 && segments[0] === "fixed-departures")
     return "src/pages/fixed-departures/index.astro";
+  // The terms live in the data module, not the page: a Layout or markup tweak
+  // to the .astro file is not a policy change, but an edited percentage is.
+  if (segments.length === 1 && segments[0] === "cancellation-policy")
+    return "src/data/cancellation.ts";
   if (segments[0] === "destinations" && segments.length === 2)
     return `src/content/destinations/${segments[1]}.md`;
   if (segments[0] === "destinations" && segments.length === 3)

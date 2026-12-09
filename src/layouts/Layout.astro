@@ -225,8 +225,11 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 						</a>
 					</div>
 				</div>
-				<div class="mt-8 pt-8 border-t border-stone-800 text-center text-sm">
+				<!-- flex + gap, not a space between the two: Astro 7 drops whitespace
+				     between sibling elements. Wraps to two centred lines at 320px. -->
+				<div class="mt-8 pt-8 border-t border-stone-800 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-sm">
 					<p>&copy; {new Date().getFullYear()} {siteConfig.name}. All Rights Reserved.</p>
+					<a href="/cancellation-policy/" class="py-1 text-stone-400 hover:text-amber-500 transition-colors">Cancellation Policy</a>
 				</div>
 			</div>
 		</footer>

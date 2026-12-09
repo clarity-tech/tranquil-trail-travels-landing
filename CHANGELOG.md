@@ -478,3 +478,37 @@ on the only lead-capture surface on the site, present on all 11 pages.
 24/24 checks green — 6 routes x 4 widths (320/390/768/1280): panel opens, submit produces a
 `https://wa.me/916002324880?text=` URL, the success copy never claims the message was sent,
 zero horizontal overflow, no JS errors. Blocked-popup path asserted separately.
+
+## Cancellation Policy Page (Dec 2026)
+
+The owner's cancellation policy (a one-page PDF) existed nowhere on the site, so a traveller
+looking at a dated, priced departure had no way to see the refund terms before messaging.
+
+### What was added
+- **`/cancellation-policy/`** — the five-tier refund schedule (more than 35 days before the trip
+  start: full refund, tapering to none within 19 days), plus the partner-terms note and the
+  peak-period caveat (Christmas, Dussehra, Hornbill Festival). A real `<table>` with column and row
+  headers, so a screen reader announces each cell with its meaning.
+- **One source for the terms** — `src/data/cancellation.ts`. The page and its markdown twin
+  (`/cancellation-policy.md`) both render from it, so they cannot disagree about a percentage.
+- **Wording kept as the owner wrote it**, not rewritten into the storytelling voice: this is a set
+  of terms a traveller may rely on.
+- **Linked from the footer on every page**, and under the CTA of any departure that can still be
+  booked (hidden once a departure is sold out or concluded, in the template and its markdown twin).
+- Listed in `llms.txt` under a new "Policies" section and in the sitemap, with `lastmod` taken from
+  the data file (`sourceFor()` in `git-lastmod.mjs`).
+
+### Two decisions worth knowing
+- **The support block was adapted.** The PDF says to reach out "via our official website", which is
+  circular on the website itself and skips WhatsApp, the site's primary channel. The page offers
+  WhatsApp, email and Instagram instead. The terms themselves are untouched.
+- **No "last updated" date.** The PDF carries none, and inventing one on a page of terms would be
+  a claim nobody made. Add it when the owner supplies the effective date.
+
+### Verification
+- Build: 12 pages (was 11); the `.md` twin has all five tiers, row for row with the HTML table.
+- Zero horizontal overflow at 320/390/768/1280 on the policy page, the homepage, the destinations
+  hub and the departure page. The footer's new link wraps under the copyright line at 320.
+- Shallow clone still produces zero `lastmod` entries; a full clone dates the new page.
+- Departure CTA note and its `.md` section checked with the departure temporarily bookable
+  (in a throwaway clone), and confirmed absent in the real sold-out build.
