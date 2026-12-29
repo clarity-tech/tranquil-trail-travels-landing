@@ -122,6 +122,13 @@ Full plan is in `GROWTH-PLAN.md`. Implementation order:
   anchored on `siteConfig.url`. Contact fields read from `siteConfig.contact`, so the
   machine-readable copy cannot drift from the `mailto:`/`wa.me` links. Per-page schemas
   (TouristDestination, TouristTrip, FAQPage, BreadcrumbList) stay in their own page files.
+- **Google Business Profile** is wired but dormant. `siteConfig.contact.googleReviewUrl` (the
+  profile's "Ask for reviews" share link, `g.page/r/…/review`) and `googleBusinessUrl` (its Maps URL)
+  are empty until the profile is verified; while empty, the footer link, the homepage testimonials
+  link, the JSON-LD `sameAs` entry, and the `llms.txt` / `.md`-twin contact lines all stay out of the
+  output. Paste the real link exactly as Google issues it — never hand-build a `writereview?placeid=`
+  URL. Do **not** add `aggregateRating` / `review` markup to the TravelAgency node: Google ignores
+  self-served ratings on an organisation's own page, and copying GBP ratings into markup breaks policy.
 - Sitemap `lastmod` is derived per page from git history by `src/utils/git-lastmod.mjs`, wired in
   as the `serialize` hook in `astro.config.mjs`. Precedence: frontmatter `updatedDate` (an optional
   escape hatch on every collection, unset everywhere today) → the last commit that touched the

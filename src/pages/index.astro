@@ -112,6 +112,16 @@ const upcomingDepartures = (await getCollection('fixedDepartures'))
             </div>
           </div>
         </div>
+        {siteConfig.contact.googleReviewUrl && (
+          <p class="mt-12 text-center animate-on-scroll">
+            <a
+              href={siteConfig.contact.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block py-2 text-amber-700 hover:text-amber-600 underline underline-offset-4 transition-colors"
+            >Travelled with us? Share your story on Google</a>
+          </p>
+        )}
       </div>
     </section>
 
