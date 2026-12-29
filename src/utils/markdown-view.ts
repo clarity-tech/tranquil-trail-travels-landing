@@ -57,6 +57,9 @@ const footer = (canonicalPath: string) =>
     `- WhatsApp (fastest): ${siteConfig.contact.whatsapp} — ${whatsappUrl}`,
     `- Email: ${siteConfig.contact.email}`,
     `- Instagram: ${siteConfig.contact.instagram}`,
+    ...(siteConfig.contact.googleReviewUrl
+      ? [`- Reviews on Google: ${siteConfig.contact.googleReviewUrl}`]
+      : []),
     "",
     `Canonical page: ${abs(canonicalPath)}`,
     `Site index for assistants: ${abs("/llms.txt")}`,

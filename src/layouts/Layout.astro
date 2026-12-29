@@ -117,7 +117,7 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 							"areaServed": "Worldwide"
 						}
 					],
-					"sameAs": [siteConfig.contact.instagram]
+					"sameAs": [siteConfig.contact.instagram, siteConfig.contact.googleBusinessUrl].filter(Boolean)
 				},
 				{
 					"@type": "WebSite",
@@ -230,6 +230,14 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
 				<div class="mt-8 pt-8 border-t border-stone-800 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-sm">
 					<p>&copy; {new Date().getFullYear()} {siteConfig.name}. All Rights Reserved.</p>
 					<a href="/cancellation-policy/" class="py-1 text-stone-400 hover:text-amber-500 transition-colors">Cancellation Policy</a>
+					{siteConfig.contact.googleReviewUrl && (
+						<a
+							href={siteConfig.contact.googleReviewUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="py-1 text-stone-400 hover:text-amber-500 transition-colors"
+						>Review us on Google</a>
+					)}
 				</div>
 			</div>
 		</footer>
