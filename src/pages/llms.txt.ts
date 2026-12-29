@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { siteConfig } from "../data/site";
+import { partnerProgramme } from "../data/partners";
 import { isListed } from "../utils/departures";
 
 /**
@@ -132,6 +133,15 @@ export const GET: APIRoute = async () => {
           .join("\n")
     );
   }
+
+  sections.push(
+    `## Working with us\n\n` +
+      link(
+        partnerProgramme.title,
+        partnerProgramme.path,
+        "For the trade rather than travellers: B2B partnerships for travel agencies and tour operators outside the Northeast, and collaborations for local guides, drivers and vehicle owners."
+      )
+  );
 
   sections.push(
     `## Policies\n\n` +

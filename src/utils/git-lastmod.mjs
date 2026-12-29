@@ -65,6 +65,8 @@ function sourceFor(pathname) {
   // to the .astro file is not a policy change, but an edited percentage is.
   if (segments.length === 1 && segments[0] === "cancellation-policy")
     return "src/data/cancellation.ts";
+  if (segments.length === 1 && segments[0] === "partner-with-us")
+    return "src/data/partners.ts";
   if (segments[0] === "destinations" && segments.length === 2)
     return `src/content/destinations/${segments[1]}.md`;
   if (segments[0] === "destinations" && segments.length === 3)

@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { indexMarkdown, markdownResponse, mdLink } from "../utils/markdown-view";
 import { siteConfig } from "../data/site";
+import { partnerProgramme } from "../data/partners";
 import { isListed } from "../utils/departures";
 
 export const GET: APIRoute = async () => {
@@ -38,6 +39,12 @@ export const GET: APIRoute = async () => {
                 )
                 .join("\n")
             : "None currently scheduled — private departures are arranged on request.",
+        },
+        {
+          heading: partnerProgramme.title,
+          body: partnerProgramme.types
+            .map((t) => mdLink(t.title, `${partnerProgramme.path}#${t.id}`, t.summary))
+            .join("\n"),
         },
       ],
       canonicalPath: "/",

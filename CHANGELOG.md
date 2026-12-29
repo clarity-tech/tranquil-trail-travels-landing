@@ -512,3 +512,33 @@ looking at a dated, priced departure had no way to see the refund terms before m
 - Shallow clone still produces zero `lastmod` entries; a full clone dates the new page.
 - Departure CTA note and its `.md` section checked with the departure temporarily bookable
   (in a throwaway clone), and confirmed absent in the real sold-out build.
+
+## Partner With Us Page & Monastery Photos (Dec 2026)
+
+### Partner With Us
+Agencies, guides and drivers who wanted to work with us had only the traveller chat to write to.
+
+- **`/partner-with-us/`** has three options: B2B travel partners, local guides, and drivers and
+  vehicle partners. Each has a direct WhatsApp link, and one form adapts its fields to the type.
+- **The form hands off; it does not store.** It drafts a message and opens WhatsApp, or the mail app
+  as a second option. The page says the message reaches us only when the visitor presses send.
+- **Messages start "Partner enquiry: …"**, so they stand out from traveller chats on the same number.
+- **Shareable links:** `#travel-agencies`, `#guides` and `#drivers` open with that type selected.
+- Linked from a homepage band and the footer on every page; listed in `llms.txt` and the sitemap,
+  with a markdown twin. All of it renders from `src/data/partners.ts`.
+
+### Monastery photos
+Three photos on Arunachal content showed monasteries that are not in Arunachal Pradesh, or could not
+be placed there. All were replaced with free Unsplash photos of the right place.
+
+- **Tawang** (homepage, Arunachal page, Tawang page hero): now Tawang Monastery itself, from a photo
+  geotagged there (Ganesh Kumar). The homepage photo it replaces appears to be Thiksey, in Ladakh.
+- **Dirang to Bomdila** (Arunachal page): now Thupsung Dhargye Ling in Dirang (Nagarjun
+  Parthasarathy), matched against reference photos of the building and its name board.
+- The homepage alt text described monks at prayer; it now describes the photo.
+
+### Verification
+- Build: 13 pages (was 12), each with its `.md` twin.
+- Zero horizontal overflow and no script errors at 320/390/768/1280 on the four affected pages.
+- For all three partner types, by WhatsApp and by email: an empty form is blocked, the drafted message
+  carries every field (including `&`, `#` and line breaks), and editing withdraws the stale link.
