@@ -4,7 +4,7 @@ parentState: "arunachal-pradesh"
 parentStateName: "Arunachal Pradesh"
 tagline: "Where Monasteries Touch the Sky"
 description: "Perched at 10,000 feet in the western Himalayas, Tawang is home to India's largest Buddhist monastery, ancient Monpa culture, and some of the most dramatic mountain passes on Earth."
-heroImage: "https://images.unsplash.com/photo-1566728059008-079a722420d7?auto=format&fit=crop&crop=entropy&q=80&w=1920"
+heroImage: "https://images.unsplash.com/photo-1776834831114-77b5616f09cb?auto=format&rect=0,900,2160,1400&fit=crop&crop=entropy&q=80&w=1920"
 highlights:
   - title: "Tawang Monastery"
     description: "The largest monastery in India and second-largest in the world after Lhasa's Potala Palace. Founded in 1681, it houses 450 monks, a towering three-storey golden Buddha, and a library of priceless Buddhist manuscripts."

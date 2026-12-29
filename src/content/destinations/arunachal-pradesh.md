@@ -27,7 +27,7 @@ topExperiences:
   - title: "Sunrise at Tawang Monastery"
     location: "Tawang"
     description: "Wake before dawn and climb to the monastery's upper courtyard as the first light strikes the snow-capped peaks of the eastern Himalayas. Watch saffron-robed monks begin their morning chants, the sound of long horns reverberating through the valley. The 400-year-old monastery complex sprawls across the ridge like a small city — its library, prayer halls, and living quarters revealing centuries of Monpa Buddhist devotion."
-    image: "https://images.unsplash.com/photo-1747643607854-9f0d93c8c790?auto=format&fit=crop&crop=entropy&q=75&w=960"
+    image: "https://images.unsplash.com/photo-1776834831114-77b5616f09cb?auto=format&rect=0,900,2160,1400&fit=crop&crop=entropy&q=75&w=960"
   - title: "Apatani Village Walk in Ziro"
     location: "Ziro Valley"
     description: "Walk through the bamboo-and-thatch villages of Hong and Hari with an Apatani guide. Learn about their ingenious irrigation system — a wet-rice-cum-fish-farming technique perfected over centuries. Meet elder women bearing the last of the traditional nose plugs and facial tattoos, and share rice beer on a longhouse verandah as the sun sets over the paddy terraces."
@@ -43,7 +43,7 @@ topExperiences:
   - title: "Dirang to Bomdila Heritage Trail"
     location: "Dirang and Bomdila"
     description: "Explore the warm springs and apple orchards of Dirang before ascending to Bomdila, where a trio of Buddhist monasteries overlook the Kameng Valley. Visit the Dirang Dzong — a 500-year-old stone fortress — and taste locally brewed butter tea with Monpa families in villages where stone and timber houses cling to impossible slopes."
-    image: "https://images.unsplash.com/photo-1760326604065-a007f0b19646?auto=format&fit=crop&crop=entropy&q=75&w=960"
+    image: "https://images.unsplash.com/photo-1736732392912-9b5d312f4c5b?auto=format&fit=crop&crop=entropy&q=75&w=960"
 culturalHighlights:
   - title: "Monpa Buddhist Heritage"
     description: "The Monpa people of western Arunachal share deep cultural ties with Tibet. Their monasteries, mask dances, yak-butter sculptures, and Losar New Year celebrations preserve a Himalayan Buddhist tradition that has flourished here for over five centuries, largely untouched by modernity."

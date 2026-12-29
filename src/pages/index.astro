@@ -7,6 +7,7 @@ import UniqueExperiences from '../components/UniqueExperiences.astro';
 import ConsultationCTA from '../components/ConsultationCTA.astro';
 import FixedDepartureCard from '../components/FixedDepartureCard.astro';
 import InstagramEmbeds from '../components/InstagramEmbeds.astro';
+import PartnerBand from '../components/PartnerBand.astro';
 import { getCollection } from 'astro:content';
 import { siteConfig } from '../data/site';
 import { isListed } from '../utils/departures';
@@ -130,6 +131,9 @@ const upcomingDepartures = (await getCollection('fixedDepartures'))
 
     <!-- Chapter 5: Your Story Begins (Consultation CTA) -->
     <ConsultationCTA />
+
+    <!-- For the trade, not the traveller: agencies, guides, drivers -->
+    <PartnerBand />
 
   </main>
 

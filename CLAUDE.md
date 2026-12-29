@@ -44,6 +44,18 @@
     That note is hidden once a departure is sold out or concluded, in the template and in
     `fixedDepartureMarkdown` alike.
   - A leaf page, so it is deliberately **not** in `INDEX_ROUTES`: its twin is `/cancellation-policy.md`.
+- `/partner-with-us/` - For the trade, not travellers: B2B agencies, local guides, drivers and
+  vehicle owners. **Copy and form fields live in `src/data/partners.ts`**, shared by the page, its
+  `.md` twin and the homepage band (`PartnerBand.astro`, after the consultation CTA so it does not
+  interrupt the traveller's path).
+  - `/partner-with-us/#travel-agencies`, `#guides` and `#drivers` open with that type already chosen,
+    so each can be shared as its own link.
+  - The form stores nothing. It drafts a message and opens WhatsApp or the mail app; the enquiry
+    exists only once the person presses send there, and the copy must keep saying so. Every message
+    starts "Partner enquiry: …" to separate it from traveller chats on the same number.
+  - Inactive field groups are `disabled` as well as hidden. A hidden `required` input would block
+    submit with no visible reason.
+  - A leaf page, so like the cancellation policy it is **not** in `INDEX_ROUTES`.
 - `/llms.txt` - AI/agent discoverability endpoint (`src/pages/llms.txt.ts`), in the llmstxt.org
   link-map format. Generated from the content collections, so new destinations, places and
   departures appear on their own; upcoming departures are filtered on `endDate` exactly as the
@@ -62,10 +74,14 @@
   highlights, experiences, itineraries, practical info, prices, day-by-day plans and FAQs all live
   in frontmatter and are assembled by the `.astro` templates. Serving `entry.body` alone would look
   plausible and silently drop every practical fact on the page. So when you add a section to a
-  template, add it to the matching builder too, and re-check that the twelve `.md` files still
-  match the twelve HTML pages one-to-one.
+  template, add it to the matching builder too, and re-check that the `.md` files still
+  match the HTML pages one-to-one (thirteen of each).
 - Content uses Astro Content Collections (`src/content/destinations/*.md`)
 - Images: Unsplash hotlinked with responsive `srcset` via `unsplashSrcset()` helper in `[id].astro`
+  - **Check where a photo was taken before captioning it as a named place.** Unsplash search returns
+    lookalikes: of three "Arunachal" monastery photos replaced in Dec 2026, one appears to be Thiksey
+    in Ladakh and two could not be placed in Arunachal at all.
+    Use the photo's location tag, its caption, or a match against a known reference.
 
 ## Key Competitor
 - **ChaloHoppo** (https://chalohoppo.com) - WordPress/Elementor site
@@ -134,8 +150,8 @@ Full plan is in `GROWTH-PLAN.md`. Implementation order:
   escape hatch on every collection, unset everywhere today) → the last commit that touched the
   page's **content** source → omit. Content source means the `.md` entry for collection pages, the
   `.astro` file for the homepage and hubs, and `src/data/cancellation.ts` for the cancellation
-  policy (a `sourceFor()` case in the helper — a new route with no case silently gets no `lastmod`);
-  chrome is deliberately excluded, so a nav tweak in `Layout.astro` does not re-date all twelve URLs.
+  policy, and `src/data/partners.ts` for the partner page (a `sourceFor()` case in the helper — a new route with no case silently gets no `lastmod`);
+  chrome is deliberately excluded, so a nav tweak in `Layout.astro` does not re-date all thirteen URLs.
   Two things keep the dates honest, and both matter:
   - **`fetch-depth: 0` in `.github/workflows/deploy.yml`.** On a shallow clone `git log` returns the
     single commit's date for *every* file, with no error — which is exactly the "everything changed

@@ -1,0 +1,314 @@
+---
+/**
+ * Partner With Us: /partner-with-us/
+ *
+ * For travel agencies, local guides, and drivers. Copy and form fields live in
+ * src/data/partners.ts, shared with the markdown twin (partner-with-us.md.ts)
+ * and the homepage band.
+ *
+ * The site is static, so the form stores and sends nothing. It drafts a
+ * message and opens WhatsApp (or the visitor's mail app) with it; the enquiry
+ * exists only once they press send there. The copy must never say otherwise.
+ *
+ * No .animate-on-scroll / .chapter-reveal here: those start at opacity 0 and
+ * need an observer that Layout does not provide.
+ */
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/site';
+import { partnerProgramme as partners, partnerSubject, partnerWhatsappUrl } from '../data/partners';
+
+const canonical = new URL(partners.path, siteConfig.url).href;
+const waNumber = siteConfig.contact.whatsapp.replace(/\D/g, '');
+const waIcon = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": siteConfig.url },
+    { "@type": "ListItem", "position": 2, "name": partners.title, "item": canonical },
+  ],
+};
+
+const labelClass = 'block text-base font-medium text-stone-800 mb-1.5';
+const inputClass =
+  'w-full px-4 py-3 bg-white border border-stone-400 text-stone-900 placeholder:text-stone-500 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition-colors';
+---
+
+<Layout
+  title={partners.seo.title}
+  seoTitle={partners.seo.title}
+  seoDescription={partners.seo.description}
+  canonicalUrl={canonical}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <main>
+    <nav class="bg-white border-b border-stone-200" aria-label="Breadcrumb">
+      <div class="container max-w-6xl mx-auto px-6 py-4">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
+          <li><a href="/" class="hover:text-amber-600 transition-colors">Home</a></li>
+          <li aria-hidden="true">
+            <svg class="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </li>
+          <li><span class="text-stone-800 font-medium" aria-current="page">{partners.title}</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="py-20 md:py-28 bg-white" aria-labelledby="partner-heading">
+      <div class="container max-w-6xl px-6 mx-auto">
+        <div class="text-center mb-16">
+          <p class="chapter-number mb-4">{partners.eyebrow}</p>
+          <div class="chapter-divider mb-8"></div>
+          <h1 id="partner-heading" class="font-playfair text-4xl md:text-5xl text-stone-900 font-medium">
+            {partners.title}
+          </h1>
+          <p class="mt-6 text-stone-600 text-lg max-w-2xl mx-auto">{partners.intro}</p>
+        </div>
+
+        <!-- Each card is a link target (/partner-with-us/#guides), which also
+             preselects that type in the form. The WhatsApp link works without
+             JavaScript; the form does not. -->
+        <div class="grid gap-px bg-stone-200 border border-stone-200 md:grid-cols-3">
+          {partners.types.map((type) => (
+            <article id={type.id} class="flex flex-col bg-white p-8 md:p-10 scroll-mt-32">
+              <h2 class="font-playfair text-2xl text-stone-900 font-medium">{type.title}</h2>
+              <p class="mt-4 mb-8 text-stone-600 leading-relaxed">{type.description}</p>
+              <div class="mt-auto flex flex-col items-start gap-3">
+                <a
+                  href="#partner-form"
+                  data-partner-select={type.id}
+                  class="inline-block px-6 py-3 bg-stone-900 text-white text-base hover:bg-amber-700 transition-colors rounded-sm"
+                >Share your details</a>
+                <a
+                  href={partnerWhatsappUrl(type)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-1 text-base text-amber-800 underline underline-offset-4 hover:text-amber-700 transition-colors"
+                >Or just message us</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-stone-50 border-t border-stone-200" aria-labelledby="partner-form-heading">
+      <div class="container max-w-2xl px-6 mx-auto">
+        <h2 id="partner-form-heading" class="font-playfair text-3xl md:text-4xl text-stone-900 font-medium">
+          Tell us about your work
+        </h2>
+        <p class="mt-4 text-stone-600">
+          Fill this in and we'll draft a message for you to send from your own WhatsApp or email.
+        </p>
+
+        <noscript>
+          <p class="mt-6 border-l-4 border-amber-600 bg-white p-4 text-stone-700">
+            This form needs JavaScript. You can still use the message links above, or write to {siteConfig.contact.email}.
+          </p>
+        </noscript>
+
+        <form
+          id="partner-form"
+          class="mt-10 space-y-8 scroll-mt-32"
+          data-wa-number={waNumber}
+          data-email={siteConfig.contact.email}
+        >
+          <fieldset>
+            <legend class={labelClass}>I am a</legend>
+            <div class="grid gap-3 sm:grid-cols-3">
+              {partners.types.map((type, i) => (
+                <label class="flex items-center gap-3 px-4 py-3 bg-white border border-stone-400 text-base leading-snug text-stone-800 cursor-pointer has-checked:border-amber-700 has-checked:bg-amber-50 has-focus-visible:ring-2 has-focus-visible:ring-amber-600">
+                  <input
+                    type="radio"
+                    name="partner-type"
+                    value={type.id}
+                    data-subject={partnerSubject(type)}
+                    checked={i === 0}
+                    class="shrink-0 accent-amber-700"
+                  />
+                  <span>{type.role}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="partner-name" class={labelClass}>Your name</label>
+            <input type="text" id="partner-name" data-label="Name" required autocomplete="name" class={inputClass} />
+          </div>
+
+          {/* Inactive groups are `disabled`, not just hidden: a hidden field
+              that is still `required` blocks submit with no visible reason. */}
+          {partners.types.map((type, i) => (
+            <fieldset data-partner-fields={type.id} hidden={i !== 0} disabled={i !== 0} class="space-y-8">
+              <legend class="sr-only">{type.title}</legend>
+              {type.fields.map((field) => (
+                <div>
+                  <label for={`partner-${type.id}-${field.name}`} class={labelClass}>
+                    <span>{field.label}</span>
+                    {!field.required && <span class="ml-1.5 font-normal text-stone-500">(optional)</span>}
+                  </label>
+                  <input
+                    type="text"
+                    id={`partner-${type.id}-${field.name}`}
+                    data-label={field.label}
+                    required={field.required}
+                    placeholder={field.placeholder}
+                    class={inputClass}
+                  />
+                </div>
+              ))}
+            </fieldset>
+          ))}
+
+          <div>
+            <label for="partner-phone" class={labelClass}>
+              <span>Phone</span>
+              <span class="ml-1.5 font-normal text-stone-500">(optional)</span>
+            </label>
+            <input
+              type="tel"
+              id="partner-phone"
+              data-label="Phone"
+              autocomplete="tel"
+              aria-describedby="partner-phone-hint"
+              class={inputClass}
+            />
+            <p id="partner-phone-hint" class="mt-1.5 text-sm text-stone-600">
+              WhatsApp shows us your number. Add one here if you're writing by email.
+            </p>
+          </div>
+
+          <div>
+            <label for="partner-message" class={labelClass}>
+              <span>Anything else</span>
+              <span class="ml-1.5 font-normal text-stone-500">(optional)</span>
+            </label>
+            <textarea id="partner-message" data-label="Message" rows="4" class={inputClass}></textarea>
+          </div>
+
+          <!-- Enabled by the script below, so that without JavaScript the form
+               cannot reload the page with someone's details in the URL. -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <button type="submit" value="whatsapp" disabled class="whatsapp-btn justify-center cursor-pointer max-sm:px-4!">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg>
+              <span>Continue on WhatsApp</span>
+            </button>
+            <button
+              type="submit"
+              value="email"
+              disabled
+              class="px-8 py-4 border border-stone-500 text-stone-800 hover:border-amber-700 hover:text-amber-800 transition-colors rounded-sm cursor-pointer"
+            >Write an email instead</button>
+          </div>
+
+          <!-- Says what to do next, never that anything was sent: we cannot
+               know. The link stays in case the app did not open. -->
+          <div id="partner-handoff" role="status" tabindex="-1" class="outline-none">
+            <div data-handoff-body hidden class="border-l-4 border-amber-600 bg-white p-6">
+              <p class="font-medium text-stone-900">Your message is ready to send</p>
+              <p class="mt-1 text-stone-600">
+                We've asked your device to open <span data-handoff-channel></span>. It reaches us only when you press send there.
+              </p>
+              <a
+                data-handoff-link
+                href="#partner-form"
+                rel="noopener noreferrer"
+                class="mt-3 inline-block py-1 text-amber-800 underline underline-offset-4 hover:text-amber-700"
+              >Didn't open? Try again</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    type Input = HTMLInputElement | HTMLTextAreaElement;
+
+    const form = document.getElementById('partner-form') as HTMLFormElement | null;
+
+    if (form) {
+      const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="partner-type"]')];
+      const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-partner-fields]')];
+      const handoff = document.getElementById('partner-handoff');
+      const handoffBody = form.querySelector<HTMLElement>('[data-handoff-body]');
+      const handoffChannel = form.querySelector<HTMLElement>('[data-handoff-channel]');
+      const handoffLink = form.querySelector<HTMLAnchorElement>('[data-handoff-link]');
+
+      // Show the checked type's fields and take the others out of the form.
+      const syncGroups = () => {
+        const active = radios.find((r) => r.checked)?.value;
+        groups.forEach((g) => {
+          const on = g.dataset.partnerFields === active;
+          g.hidden = !on;
+          g.disabled = !on;
+        });
+      };
+
+      const select = (id?: string) => {
+        const radio = radios.find((r) => r.value === id);
+        if (!radio) return;
+        radio.checked = true;
+        syncGroups();
+      };
+
+      // Any edit makes the drafted link stale, so withdraw it.
+      const clearHandoff = () => {
+        if (handoffBody) handoffBody.hidden = true;
+      };
+
+      form.addEventListener('input', clearHandoff);
+      radios.forEach((r) => r.addEventListener('change', syncGroups));
+      document.querySelectorAll<HTMLElement>('[data-partner-select]').forEach((link) =>
+        link.addEventListener('click', () => {
+          select(link.dataset.partnerSelect);
+          clearHandoff();
+        })
+      );
+
+      // /partner-with-us/#guides arrives with "Local guide" already chosen.
+      // syncGroups also covers a browser restoring the radio on back/reload.
+      const selectFromHash = () => select(location.hash.slice(1));
+      window.addEventListener('hashchange', selectFromHash);
+      window.addEventListener('pageshow', syncGroups);
+      syncGroups();
+      selectFromHash();
+
+      form.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach((b) => (b.disabled = false));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const subject = radios.find((r) => r.checked)?.dataset.subject ?? 'Partner enquiry';
+        const details = [...form.querySelectorAll<Input>('[data-label]')]
+          .filter((el) => !el.matches(':disabled') && el.value.trim())
+          .map((el) => `${el.dataset.label}: ${el.value.trim()}`);
+
+        const byEmail = (e.submitter as HTMLButtonElement | null)?.value === 'email';
+        // RFC 6068 wants CRLF between lines of a mailto body.
+        const crlf = (s: string) => s.replace(/\r?\n/g, '\r\n');
+        const url = byEmail
+          ? `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(crlf(details.join('\n')))}`
+          : `https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent([subject, '', ...details].join('\n'))}`;
+
+        if (handoffLink) {
+          handoffLink.href = url;
+          handoffLink.target = byEmail ? '' : '_blank';
+          // One path for the first attempt and the retry. window.open() would be
+          // no help here: with noopener it returns null even when it succeeds.
+          handoffLink.click();
+        }
+        if (handoffChannel) handoffChannel.textContent = byEmail ? 'your email app' : 'WhatsApp';
+        if (handoffBody) handoffBody.hidden = false;
+        handoff?.focus();
+      });
+    }
+  </script>
+</Layout>
