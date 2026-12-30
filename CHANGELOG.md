@@ -547,10 +547,12 @@ be placed there. All were replaced with free Unsplash photos of the right place.
 
 The Google profile is verified, so the links that were waiting for it are now filled in.
 
-- "Review us on Google" in the footer of every page, and "Travelled with us? Share your story on
-  Google" under the homepage testimonials. Both open the profile's own review link.
+- **Homepage:** a "Travelled with us?" panel under the testimonials, with a Google button. Its stars are
+  outlines that fill on hover or focus, because solid ones would read as a 5-star rating.
+- **Footer, every page:** a "Review us" pill with the Google logo, next to the Instagram one. Both open
+  the profile's own review link.
 - The profile's Maps URL is in the JSON-LD `sameAs`, next to Instagram.
 - `llms.txt` and the markdown twins list the profile and the review link separately. The single
   "Reviews on Google" line would have sent readers to the write-a-review box.
-- The footer has more space at the bottom below 1024px, where the floating WhatsApp button covered
-  the new footer link.
+- The footer has more space at the bottom below 1024px, so the floating WhatsApp button does not cover
+  its last link.

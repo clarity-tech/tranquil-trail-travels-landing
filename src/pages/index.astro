@@ -6,10 +6,10 @@ import CulturalMoments from '../components/CulturalMoments.astro';
 import UniqueExperiences from '../components/UniqueExperiences.astro';
 import ConsultationCTA from '../components/ConsultationCTA.astro';
 import FixedDepartureCard from '../components/FixedDepartureCard.astro';
+import GoogleReviewCard from '../components/GoogleReviewCard.astro';
 import InstagramEmbeds from '../components/InstagramEmbeds.astro';
 import PartnerBand from '../components/PartnerBand.astro';
 import { getCollection } from 'astro:content';
-import { siteConfig } from '../data/site';
 import { isListed } from '../utils/departures';
 
 // Upcoming, bookable fixed departures only. Once the last one ends or sells out
@@ -113,16 +113,7 @@ const upcomingDepartures = (await getCollection('fixedDepartures'))
             </div>
           </div>
         </div>
-        {siteConfig.contact.googleReviewUrl && (
-          <p class="mt-12 text-center animate-on-scroll">
-            <a
-              href={siteConfig.contact.googleReviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-block py-2 text-amber-700 hover:text-amber-600 underline underline-offset-4 transition-colors"
-            >Travelled with us? Share your story on Google</a>
-          </p>
-        )}
+        <GoogleReviewCard />
       </div>
     </section>
 
