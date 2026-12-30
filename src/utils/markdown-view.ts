@@ -57,8 +57,11 @@ const footer = (canonicalPath: string) =>
     `- WhatsApp (fastest): ${siteConfig.contact.whatsapp} — ${whatsappUrl}`,
     `- Email: ${siteConfig.contact.email}`,
     `- Instagram: ${siteConfig.contact.instagram}`,
+    ...(siteConfig.contact.googleBusinessUrl
+      ? [`- Google profile: ${siteConfig.contact.googleBusinessUrl}`]
+      : []),
     ...(siteConfig.contact.googleReviewUrl
-      ? [`- Reviews on Google: ${siteConfig.contact.googleReviewUrl}`]
+      ? [`- Leave a Google review: ${siteConfig.contact.googleReviewUrl}`]
       : []),
     "",
     `Canonical page: ${abs(canonicalPath)}`,

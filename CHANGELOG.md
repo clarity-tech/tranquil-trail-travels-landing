@@ -542,3 +542,15 @@ be placed there. All were replaced with free Unsplash photos of the right place.
 - Zero horizontal overflow and no script errors at 320/390/768/1280 on the four affected pages.
 - For all three partner types, by WhatsApp and by email: an empty form is blocked, the drafted message
   carries every field (including `&`, `#` and line breaks), and editing withdraws the stale link.
+
+## Google Business Profile Links (Dec 2026)
+
+The Google profile is verified, so the links that were waiting for it are now filled in.
+
+- "Review us on Google" in the footer of every page, and "Travelled with us? Share your story on
+  Google" under the homepage testimonials. Both open the profile's own review link.
+- The profile's Maps URL is in the JSON-LD `sameAs`, next to Instagram.
+- `llms.txt` and the markdown twins list the profile and the review link separately. The single
+  "Reviews on Google" line would have sent readers to the write-a-review box.
+- The footer has more space at the bottom below 1024px, where the floating WhatsApp button covered
+  the new footer link.
