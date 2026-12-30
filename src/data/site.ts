@@ -43,19 +43,21 @@ export const siteConfig = {
     whatsapp: "+916002324880",
     instagram: "https://www.instagram.com/tranquil_trail_travels",
     /**
-     * Google Business Profile. Both are empty until the profile is verified,
-     * and everything that reads them hides itself while they are empty (footer
-     * link, testimonials link, JSON-LD sameAs, llms.txt, markdown twins).
+     * Google Business Profile (verified). Everything that reads these hides
+     * itself if they are emptied again (footer link, testimonials link, JSON-LD
+     * sameAs, llms.txt, markdown twins).
      *
      * googleReviewUrl   — the "Ask for reviews" share link from the profile
      *                     (g.page/r/…/review). Paste it exactly as Google gives
      *                     it; do not build a writereview?placeid= URL by hand.
-     * googleBusinessUrl — the profile's public Google Maps URL.
+     * googleBusinessUrl — the profile's public Google Maps URL, in the short
+     *                     `?cid=` form: the same listing as the long
+     *                     /maps/place/… address, without its tracking parameters.
      *
      * Typed `string` rather than left as the literal "" so the gated branches
      * are not narrowed to `never` by `as const`.
      */
-    googleReviewUrl: "" as string,
-    googleBusinessUrl: "" as string,
+    googleReviewUrl: "https://g.page/r/CRsSfjAG8q4EEBM/review" as string,
+    googleBusinessUrl: "https://www.google.com/maps?cid=337473130496659995" as string,
   },
 } as const;

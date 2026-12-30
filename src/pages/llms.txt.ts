@@ -160,8 +160,11 @@ export const GET: APIRoute = async () => {
       }\n` +
       `- Email: ${siteConfig.contact.email}\n` +
       `- Instagram: ${siteConfig.contact.instagram}\n` +
+      (siteConfig.contact.googleBusinessUrl
+        ? `- Google profile: ${siteConfig.contact.googleBusinessUrl}\n`
+        : "") +
       (siteConfig.contact.googleReviewUrl
-        ? `- Reviews on Google: ${siteConfig.contact.googleReviewUrl}\n`
+        ? `- Leave a Google review: ${siteConfig.contact.googleReviewUrl}\n`
         : "") +
       `- Sitemap: ${abs("/sitemap.xml")}`
   );
